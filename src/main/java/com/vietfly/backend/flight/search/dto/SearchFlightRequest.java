@@ -1,10 +1,12 @@
 package com.vietfly.backend.flight.search.dto;
 
+import com.vietfly.backend.flight.search.validation.annotation.ValidSearchFlightRequest;
 import jakarta.validation.constraints.*;
 
 import java.time.LocalDate;
 
-public record SearchFlightRequestDto(
+@ValidSearchFlightRequest
+public record SearchFlightRequest(
         @NotBlank(message = "Trip type is required")
         @Pattern(
                 regexp = "one-way|round-trip",
