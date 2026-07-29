@@ -1,8 +1,9 @@
-package com.vietfly.backend.flight.search.provider.datacom;
+package com.vietfly.backend.flight.search.provider.datacom.mapper;
 
-import com.vietfly.backend.flight.search.dto.SearchFlightRequest;
-import com.vietfly.backend.flight.search.provider.datacom.model.Option;
-import com.vietfly.backend.flight.search.provider.datacom.model.Route;
+import com.vietfly.backend.flight.search.dto.request.SearchFlightRequest;
+import com.vietfly.backend.flight.search.provider.datacom.model.request.DatacomFlightRequest;
+import com.vietfly.backend.flight.search.provider.datacom.model.request.Option;
+import com.vietfly.backend.flight.search.provider.datacom.model.request.Route;
 
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;

@@ -1,4 +1,4 @@
-package com.vietfly.backend.flight.search.provider.datacom.model;
+package com.vietfly.backend.flight.search.provider.datacom.model.request;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;

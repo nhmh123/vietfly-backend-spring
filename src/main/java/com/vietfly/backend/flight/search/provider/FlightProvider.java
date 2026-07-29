@@ -1,8 +1,8 @@
 package com.vietfly.backend.flight.search.provider;
 
-import com.vietfly.backend.flight.search.dto.SearchFlightRequest;
-import com.vietfly.backend.flight.search.provider.datacom.DatacomFlightResponse;
+import com.vietfly.backend.flight.search.dto.request.SearchFlightRequest;
+import com.vietfly.backend.flight.search.dto.response.SearchFlightResponse;
 
 public interface FlightProvider {
-    String search(SearchFlightRequest request);
+    SearchFlightResponse search(SearchFlightRequest request);
 }

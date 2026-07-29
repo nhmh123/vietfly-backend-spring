@@ -1,10 +1,8 @@
 package com.vietfly.backend.flight.search.provider.datacom.client;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.vietfly.backend.flight.search.dto.SearchFlightRequest;
-import com.vietfly.backend.flight.search.provider.datacom.DatacomFlightRequest;
-import com.vietfly.backend.flight.search.provider.datacom.DatacomFlightResponse;
-import com.vietfly.backend.flight.search.provider.datacom.DatacomRequestMapper;
+import com.vietfly.backend.flight.search.provider.datacom.model.request.DatacomFlightRequest;
+import com.vietfly.backend.flight.search.provider.datacom.model.response.DatacomFlightResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -18,12 +16,11 @@ public class DatacomHttpClient {
         this.restClient = restClient;
     }
 
-    public String searchFlights(SearchFlightRequest request) {
-        DatacomFlightRequest datacomRequest = DatacomRequestMapper.mapToDatacom(request);
+    public DatacomFlightResponse searchFlights(DatacomFlightRequest providerRequest) {
         try {
             ObjectMapper mapper = new ObjectMapper();
             log.info("DATACOM JSON: {}",
-                    mapper.writeValueAsString(datacomRequest));
+                    mapper.writeValueAsString(providerRequest));
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -31,8 +28,8 @@ public class DatacomHttpClient {
         return restClient
                 .post()
                 .uri("/api/flights/search")
-                .body(datacomRequest)
+                .body(providerRequest)
                 .retrieve()
-                .body(String.class);
+                .body(DatacomFlightResponse.class);
     }
 }

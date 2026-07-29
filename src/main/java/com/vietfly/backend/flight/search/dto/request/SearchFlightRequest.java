@@ -1,4 +1,4 @@
-package com.vietfly.backend.flight.search.dto;
+package com.vietfly.backend.flight.search.dto.request;
 
 import com.vietfly.backend.flight.search.validation.annotation.ValidSearchFlightRequest;
 import jakarta.validation.constraints.*;

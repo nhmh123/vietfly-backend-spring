@@ -1,9 +1,8 @@
 package com.vietfly.backend.flight.search.controller;
 
 import com.vietfly.backend.common.response.ApiResponse;
-import com.vietfly.backend.flight.search.dto.SearchFlightRequest;
-import com.vietfly.backend.flight.search.dto.SearchFlightResponse;
-import com.vietfly.backend.flight.search.provider.datacom.DatacomFlightResponse;
+import com.vietfly.backend.flight.search.dto.request.SearchFlightRequest;
+import com.vietfly.backend.flight.search.dto.response.SearchFlightResponse;
 import com.vietfly.backend.flight.search.service.SearchFlightService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -21,7 +20,7 @@ public class SearchFlightController {
     }
 
     @PostMapping("/search")
-    public ApiResponse<String> search (@Valid @RequestBody SearchFlightRequest dto){
+    public ApiResponse<SearchFlightResponse> search (@Valid @RequestBody SearchFlightRequest dto){
         return ApiResponse.success(service.searchFlight(dto));
     }
 }
